@@ -21,6 +21,7 @@
     <string name="hero_secondary_action">下载简历</string>
     <string name="hero_social_links_label">关注我：</string>
     <string name="hero_skills_label">我使用的技术：</string>
+    <string name="hero_cv_unavailable">所选语言版本的简历暂不可用</string>
 
     <string name="about_eyebrow">关于我</string>
     <string name="about_title">打造可靠的软件，从后端到用户界面</string>

@@ -31,6 +31,8 @@ import dev.tomaswild.portfolio.resources.NotoSansSC_VariableFont_wght
 import dev.tomaswild.portfolio.resources.Res
 import dev.tomaswild.portfolio.section.*
 import dev.tomaswild.portfolio.ui.theme.AppTheme
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.download
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -78,6 +80,12 @@ fun App() {
                 }
             }
 
+            val cvFileName: String? = when (language) {
+                AppLanguage.ENGLISH -> "Tomas_Wild_CV_en.pdf"
+                AppLanguage.SPANISH -> "Tomas_Wild_CV_es.pdf"
+                else -> null
+            }
+
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.TopCenter,
@@ -102,7 +110,19 @@ fun App() {
                         Hero(
                             screenSize = screenSize,
                             onContactClick = { scrollToSection(NavSection.CONTACT) },
-                            onDownloadCvClick = { /* TODO */ },
+                            isDownloadCvEnabled = cvFileName != null,
+                            onDownloadCvClick = {
+                                cvFileName?.let { fileName ->
+                                    scope.launch {
+                                        val bytes = Res.readBytes(path = "files/$fileName")
+
+                                        FileKit.download(
+                                            bytes = bytes,
+                                            fileName = fileName,
+                                        )
+                                    }
+                                }
+                            }
                         )
                     }
 

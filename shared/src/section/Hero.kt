@@ -36,6 +36,7 @@ private data class Skill(
 fun Hero(
     screenSize: ScreenSize,
     onContactClick: () -> Unit,
+    isDownloadCvEnabled: Boolean,
     onDownloadCvClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -68,6 +69,7 @@ fun Hero(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     textAlign = TextAlign.Center,
                     onPrimaryClick = onContactClick,
+                    isDownloadCvEnabled = isDownloadCvEnabled,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -85,6 +87,7 @@ fun Hero(
                     horizontalAlignment = Alignment.Start,
                     textAlign = TextAlign.Start,
                     onPrimaryClick = onContactClick,
+                    isDownloadCvEnabled = isDownloadCvEnabled,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.weight(weight = 1F),
                 )
@@ -104,6 +107,7 @@ fun Hero(
                     horizontalAlignment = Alignment.Start,
                     textAlign = TextAlign.Justify,
                     onPrimaryClick = onContactClick,
+                    isDownloadCvEnabled = isDownloadCvEnabled,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.weight(weight = 1F),
                 )
@@ -125,6 +129,7 @@ private fun HeroContent(
     horizontalAlignment: Alignment.Horizontal,
     textAlign: TextAlign,
     onPrimaryClick: () -> Unit,
+    isDownloadCvEnabled: Boolean,
     onSecondaryClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -192,28 +197,10 @@ private fun HeroContent(
                 }
             }
 
-            OutlinedButton(
+            DownloadCvButton(
+                enabled = isDownloadCvEnabled,
                 onClick = onSecondaryClick,
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.outline,
-                ),
-                enabled = false,
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        painter = painterResource(resource = Res.drawable.ic_download),
-                        contentDescription = stringResource(resource = Res.string.hero_secondary_action),
-                    )
-
-                    Spacer(modifier = Modifier.width(width = 8.dp))
-
-                    Text(text = stringResource(resource = Res.string.hero_secondary_action))
-                }
-            }
+            )
         }
 
         Row(
@@ -454,5 +441,60 @@ private fun SkillItem(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
         )
+    }
+}
+
+@Composable
+private fun DownloadCvButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val button: @Composable () -> Unit = {
+        OutlinedButton(
+            onClick = onClick,
+            border = BorderStroke(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outline,
+            ),
+            enabled = enabled,
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    painter = painterResource(resource = Res.drawable.ic_download),
+                    contentDescription = stringResource(resource = Res.string.hero_secondary_action),
+                )
+
+                Spacer(modifier = Modifier.width(width = 8.dp))
+
+                Text(text = stringResource(resource = Res.string.hero_secondary_action))
+            }
+        }
+    }
+
+    if (enabled) {
+        Box(
+            modifier = modifier,
+        ) {
+            button()
+        }
+    } else {
+        TooltipBox(
+            modifier = modifier,
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                positioning = TooltipAnchorPosition.Below,
+            ),
+            tooltip = {
+                PlainTooltip {
+                    Text(text = stringResource(resource = Res.string.hero_cv_unavailable))
+                }
+            },
+            state = rememberTooltipState(),
+        ) {
+            button()
+        }
     }
 }

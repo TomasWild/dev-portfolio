@@ -21,6 +21,7 @@
     <string name="hero_secondary_action">Descargar CV</string>
     <string name="hero_social_links_label">Seguime:</string>
     <string name="hero_skills_label">Tecnologías con las que trabajo:</string>
+    <string name="hero_cv_unavailable">CV no disponible en el idioma seleccionado</string>
 
     <string name="about_eyebrow">Sobre mí</string>
     <string name="about_title">Desarrollo de software confiable, del backend a la interfaz</string>
