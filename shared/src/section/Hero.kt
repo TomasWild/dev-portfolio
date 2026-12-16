@@ -273,6 +273,7 @@ private fun ProfileImage(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SocialMediaSection(
     socialMediaName: String,
@@ -444,6 +445,7 @@ private fun SkillItem(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DownloadCvButton(
     enabled: Boolean,

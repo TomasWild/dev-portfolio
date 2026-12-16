@@ -175,6 +175,7 @@ private fun FooterNavigation(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FooterSocialLinks(
     modifier: Modifier = Modifier,

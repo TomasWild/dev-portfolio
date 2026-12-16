@@ -35,10 +35,8 @@ import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.download
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.preloadFont
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 @Preview
 @DevelopmentEntryPoint

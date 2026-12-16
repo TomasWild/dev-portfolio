@@ -218,6 +218,7 @@ private fun HomeButton(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LogoWithTooltip(
     title: String,
@@ -245,6 +246,7 @@ private fun LogoWithTooltip(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeToggle(
     isDarkTheme: Boolean,
@@ -286,6 +288,7 @@ private fun ThemeToggle(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LanguageSwitcher(
     selected: AppLanguage,
@@ -409,6 +412,7 @@ private fun ExpandedNavActions(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CompactNavActions(
     onItemClick: (NavSection) -> Unit,
