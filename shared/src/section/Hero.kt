@@ -37,6 +37,7 @@ fun Hero(
     screenSize: ScreenSize,
     onContactClick: () -> Unit,
     isDownloadCvEnabled: Boolean,
+    isDownloadingCv: Boolean,
     onDownloadCvClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -70,6 +71,7 @@ fun Hero(
                     textAlign = TextAlign.Center,
                     onPrimaryClick = onContactClick,
                     isDownloadCvEnabled = isDownloadCvEnabled,
+                    isDownloadingCv = isDownloadingCv,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -88,6 +90,7 @@ fun Hero(
                     textAlign = TextAlign.Start,
                     onPrimaryClick = onContactClick,
                     isDownloadCvEnabled = isDownloadCvEnabled,
+                    isDownloadingCv = isDownloadingCv,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.weight(weight = 1F),
                 )
@@ -108,6 +111,7 @@ fun Hero(
                     textAlign = TextAlign.Justify,
                     onPrimaryClick = onContactClick,
                     isDownloadCvEnabled = isDownloadCvEnabled,
+                    isDownloadingCv = isDownloadingCv,
                     onSecondaryClick = onDownloadCvClick,
                     modifier = Modifier.weight(weight = 1F),
                 )
@@ -130,6 +134,7 @@ private fun HeroContent(
     textAlign: TextAlign,
     onPrimaryClick: () -> Unit,
     isDownloadCvEnabled: Boolean,
+    isDownloadingCv: Boolean,
     onSecondaryClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -199,6 +204,7 @@ private fun HeroContent(
 
             DownloadCvButton(
                 enabled = isDownloadCvEnabled,
+                isLoading = isDownloadingCv,
                 onClick = onSecondaryClick,
             )
         }
@@ -449,6 +455,7 @@ private fun SkillItem(
 @Composable
 private fun DownloadCvButton(
     enabled: Boolean,
+    isLoading: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -459,16 +466,23 @@ private fun DownloadCvButton(
                 width = 1.dp,
                 color = MaterialTheme.colorScheme.outline,
             ),
-            enabled = enabled,
+            enabled = enabled && !isLoading,
         ) {
             Row(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    painter = painterResource(resource = Res.drawable.ic_download),
-                    contentDescription = stringResource(resource = Res.string.hero_secondary_action),
-                )
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(size = 18.dp),
+                        strokeWidth = 2.dp,
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(resource = Res.drawable.ic_download),
+                        contentDescription = stringResource(resource = Res.string.hero_secondary_action),
+                    )
+                }
 
                 Spacer(modifier = Modifier.width(width = 8.dp))
 

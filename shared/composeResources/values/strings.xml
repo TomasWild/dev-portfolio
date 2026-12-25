@@ -23,6 +23,7 @@
     <string name="hero_social_links_label">Follow me:</string>
     <string name="hero_skills_label">Technologies I work with:</string>
     <string name="hero_cv_unavailable">CV not available in the selected language</string>
+    <string name="hero_cv_download_error">Unable to download CV. Please try again.</string>
 
     <string name="about_eyebrow">About me</string>
     <string name="about_title">Building reliable software, from backend to UI</string>
