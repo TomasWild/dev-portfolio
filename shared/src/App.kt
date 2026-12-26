@@ -16,17 +16,15 @@ import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.tomaswild.portfolio.adaptive.ScreenSize
 import dev.tomaswild.portfolio.adaptive.currentScreenSize
-import dev.tomaswild.portfolio.config.LocalPreferences
-import dev.tomaswild.portfolio.config.ThemeMode
-import dev.tomaswild.portfolio.config.resolveIsDark
+import dev.tomaswild.portfolio.config.*
 import dev.tomaswild.portfolio.layout.Footer
 import dev.tomaswild.portfolio.layout.Navbar
 import dev.tomaswild.portfolio.localization.AppEnvironment
 import dev.tomaswild.portfolio.localization.AppLanguage
-import dev.tomaswild.portfolio.localization.customAppLocale
-import dev.tomaswild.portfolio.localization.setAppLanguage
 import dev.tomaswild.portfolio.navigation.NavSection
 import dev.tomaswild.portfolio.navigation.listIndex
 import dev.tomaswild.portfolio.resources.NotoSansSC_VariableFont_wght
@@ -45,7 +43,12 @@ import kotlin.coroutines.cancellation.CancellationException
 @Composable
 @Preview
 @DevelopmentEntryPoint
-fun App() {
+fun App(
+    initialPreferences: UserPreferences = UserPreferences(),
+    preferencesRepository: UserPreferencesRepository = remember(key1 = initialPreferences) {
+        InMemoryUserPreferencesRepository(initialPreferences = initialPreferences)
+    },
+) {
     val fontFamilyResolver = LocalFontFamilyResolver.current
     val font by preloadFont(resource = Res.font.NotoSansSC_VariableFont_wght)
 
@@ -57,10 +60,13 @@ fun App() {
         }
     }
 
-    val language = AppLanguage.entries.firstOrNull { it.code == customAppLocale }
-        ?: AppLanguage.ENGLISH
-
-    var themeMode by remember { mutableStateOf(value = LocalPreferences.themeMode) }
+    val preferencesViewModel: UserPreferencesViewModel = viewModel {
+        UserPreferencesViewModel(
+            repository = preferencesRepository,
+            initialPreferences = initialPreferences,
+        )
+    }
+    val (themeMode, language) = preferencesViewModel.preferences.collectAsStateWithLifecycle().value
     val isDarkTheme = themeMode.resolveIsDark()
     val snackbarHostState = remember { SnackbarHostState() }
     var isDownloadingCv by remember { mutableStateOf(value = false) }
@@ -68,7 +74,9 @@ fun App() {
     AppTheme(
         darkTheme = isDarkTheme,
     ) {
-        AppEnvironment {
+        AppEnvironment(
+            language = language,
+        ) {
             val screenSize = currentScreenSize()
             val horizontalPadding = when (screenSize) {
                 ScreenSize.COMPACT -> 16.dp
@@ -199,15 +207,15 @@ fun App() {
                             language = language,
                             onItemClick = scrollToSection,
                             onToggleTheme = {
-                                themeMode = if (isDarkTheme) {
-                                    ThemeMode.LIGHT
-                                } else {
-                                    ThemeMode.DARK
-                                }
-
-                                LocalPreferences.themeMode = themeMode
+                                preferencesViewModel.onAction(
+                                    action = UserPreferencesAction.ToggleTheme(isCurrentlyDark = isDarkTheme),
+                                )
                             },
-                            onLanguageChange = { setAppLanguage(it) },
+                            onLanguageChange = {
+                                preferencesViewModel.onAction(
+                                    action = UserPreferencesAction.SetLanguage(language = it),
+                                )
+                            },
                         )
                     }
 

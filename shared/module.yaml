@@ -19,6 +19,9 @@ dependencies:
   - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
+  - $libs.androidx.datastore.core
+  - $libs.androidx.datastore.preferences.core
+  - $libs.androidx.datastore.core.okio
   - $libs.material3.adaptive
   - $libs.kotlinx.datetime
   - $libs.filekit.core
