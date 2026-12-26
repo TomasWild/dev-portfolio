@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import dev.tomaswild.portfolio.model.ThemeMode
 
 private val lightColorScheme = lightColorScheme(
     primary = primaryLight,
@@ -253,6 +254,13 @@ val unspecifiedScheme = ColorFamily(
     colorContainer = Color.Unspecified,
     onColorContainer = Color.Unspecified,
 )
+
+@Composable
+fun ThemeMode.resolveIsDark(): Boolean = when (this) {
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK -> true
+    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+}
 
 @Composable
 fun AppTheme(

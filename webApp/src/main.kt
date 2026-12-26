@@ -1,7 +1,7 @@
 package dev.tomaswild.portfolio
 
 import androidx.compose.ui.window.ComposeViewport
-import dev.tomaswild.portfolio.config.AppPreferences
+import dev.tomaswild.portfolio.data.preferences.AppPreferences
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
