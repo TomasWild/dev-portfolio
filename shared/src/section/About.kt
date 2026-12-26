@@ -141,10 +141,10 @@ private fun AboutHighlights(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(space = 12.dp),
     ) {
-        highlights.forEach { highlight ->
+        highlights.forEach { (val value, val label) ->
             HighlightCard(
-                value = stringResource(resource = highlight.value),
-                label = stringResource(resource = highlight.label),
+                value = stringResource(resource = value),
+                label = stringResource(resource = label),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
